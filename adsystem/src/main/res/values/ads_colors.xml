@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ads_primary">#2563EB</color>
+    <color name="intro_blue">#FF2563EB</color>
+    <color name="ads_gray">#9E9E9E</color>
+    <color name="ads_text">#1A1A1A</color>
+    <color name="ads_white">#FFFFFF</color>
+    <!-- ad surface colours: the light values here, the dark ones in values-night/ads_colors.xml -->
+    <color name="adx_bg">#FFFFFF</color>
+    <color name="adx_stroke">#E0E0E0</color>
+    <color name="adx_title">#000000</color>
+    <color name="adx_body">#444444</color>
+    <color name="adx_subtle">#757575</color>
+    <color name="adx_shimmer">#E6E9EE</color>
+    <color name="adx_badge">#3F6B2B</color>
+    <color name="adx_bg_50">#FFEEF3FF</color>
+    <!-- the native_100 ad: the same blue-grey as adx_bg_50, a little darker -->
+    <color name="adx_bg_100">#DBDEE0</color>
+    <color name="adx_shimmer_100">#FFD3D7DB</color>
+    <color name="adx_stroke_50">#FFC9D6F5</color>
+</resources>

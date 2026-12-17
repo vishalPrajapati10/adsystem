@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the outlined "Ad" badge of ads_layout_native_100 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/adx_bg" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/adx_badge" />
+    <corners android:radius="6dp" />
+</shape>

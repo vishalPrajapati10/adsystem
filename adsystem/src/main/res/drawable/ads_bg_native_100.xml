@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- background of the native_100 ad and its shimmer: adx_bg_50 a little darker -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/adx_bg_100" />
+</shape>

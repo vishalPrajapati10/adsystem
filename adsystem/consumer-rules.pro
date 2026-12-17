@@ -1,0 +1,4 @@
+-keep class com.vishal.adsystem.** { *; }
+-dontwarn com.facebook.ads.**
+-dontwarn com.vungle.**
+-dontwarn com.unity3d.**

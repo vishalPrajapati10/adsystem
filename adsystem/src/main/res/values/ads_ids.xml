@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="fr_banner" type="id" />
+    <!-- Placeholders: override these in your app's strings.xml before release. -->
+    <string name="adjust_token" translatable="false">123456789</string>
+    <string name="facebook_app_id" translatable="false">123456789</string>
+    <string name="facebook_client_token" translatable="false">123456789</string>
+    <string name="event_token" translatable="false">12345</string>
+    <string name="ads_welcome_back">Welcome back!</string>
+    <string name="ads_start">Start</string>
+</resources>

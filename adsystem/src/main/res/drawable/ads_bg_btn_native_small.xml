@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the CTA button of every native ad: the same look as the buttons of the app (intro_blue, fully rounded) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/intro_blue" />
+    <corners android:radius="100dp" />
+</shape>

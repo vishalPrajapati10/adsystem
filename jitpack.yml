@@ -1,0 +1,6 @@
+jdk:
+  - openjdk21
+before_install:
+  - sdkmanager "platforms;android-37" "build-tools;37.0.0" || true
+install:
+  - ./gradlew :adsystem:publishToMavenLocal -x test

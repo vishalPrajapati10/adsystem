@@ -1,0 +1,219 @@
+{
+  "privacy_policy_url": "https://www.wikipedia.org/",
+  "ads_show": true,
+  "app_open": "ca-app-pub-3940256099942544/9257395921",
+  "common_inter": "ca-app-pub-3940256099942544/1033173712",
+  "common_banner": "ca-app-pub-3940256099942544/9214589741",
+  "common_native": "ca-app-pub-3940256099942544/2247696110",
+  "common_reward": "ca-app-pub-3940256099942544/5224354917",
+  "common_fb_banner": "IMG_16_9_APP_INSTALL#YOUR_PLACEMENT_ID",
+  "common_fb_native": "IMG_16_9_APP_INSTALL#YOUR_PLACEMENT_ID",
+  "common_fb_inter": "IMG_16_9_APP_INSTALL#YOUR_PLACEMENT_ID",
+  "common_fb_reward": "VID_HD_16_9_46S_APP_INSTALL#YOUR_PLACEMENT_ID",
+  "inter_every_n_clicks": 3,
+  "inter_min_gap_seconds": 30,
+  "Native_Ad_Label_Color": "EDB000",
+  "Native_Ad_Button_Color": "",
+  "banner_enabled": true,
+  "native_enabled": true,
+  "interstitial_enabled": true,
+  "app_open_enabled": true,
+  "rewarded_enabled": true,
+  "app_open_cooldown_seconds": 60,
+  "ad_excluded_country_list": {
+    "admob": [],
+    "meta": [],
+    "quiz": []
+  },
+  "banner_excluded_country_list": {
+    "admob": [],
+    "meta": [],
+    "quiz": []
+  },
+  "native_excluded_country_list": {
+    "admob": [],
+    "meta": [],
+    "quiz": []
+  },
+  "inter_excluded_country_list": {
+    "admob": [],
+    "meta": [],
+    "quiz": []
+  },
+  "app_open_excluded_country_list": {
+    "admob": [],
+    "meta": [],
+    "quiz": []
+  },
+  "ad_priority": [
+    "facebook"
+  ],
+  "ad_fallback": true,
+  "ad_fall": [
+    "facebook",
+    "admob",
+    "quiz"
+  ],
+  "quiz": {
+    "images": {
+      "quiz_60": [
+        "https://picsum.photos/seed/quiz_60a/1200/120.jpg",
+        "https://picsum.photos/seed/quiz_60b/1200/120.jpg"
+      ],
+      "quiz_100": [
+        "https://picsum.photos/seed/quiz_100a/1200/200.jpg",
+        "https://picsum.photos/seed/quiz_100b/1200/200.jpg"
+      ],
+      "quiz_200": [
+        "https://picsum.photos/seed/quiz_200a/1200/600.jpg",
+        "https://picsum.photos/seed/quiz_200b/1200/600.jpg"
+      ],
+      "quiz_250": [
+        "https://picsum.photos/seed/quiz_250a/1200/750.jpg",
+        "https://picsum.photos/seed/quiz_250b/1200/750.jpg"
+      ],
+      "quiz_300": [
+        "https://picsum.photos/seed/quiz_300a/1200/900.jpg",
+        "https://picsum.photos/seed/quiz_300b/1200/900.jpg"
+      ],
+      "quiz_full": [
+        "https://picsum.photos/seed/quiz_fulla/1080/1920.jpg",
+        "https://picsum.photos/seed/quiz_fullb/1080/1920.jpg"
+      ]
+    },
+    "urls": [
+      "https://opentdb.com/",
+      "https://opentdb.com/browse.php"
+    ]
+  },
+  "All_Screen": {
+    "Splash_Screen": {
+      "isEnable": true,
+      "Splash_Ad": "app_open",
+      "Interstitial_Id": "",
+      "AppOpen_Id": ""
+    },
+    "Language_Selection_Screen": {
+      "type": "native_300,true,false,20",
+      "Native_Id": "",
+      "Native_After_Tap": true,
+      "Native_After_Tap_Id": ""
+    },
+    "Onboarding_Screen": {
+      "Pages": 3,
+      "Page1_Continue_Button": true,
+      "Page2_Continue_Button": true,
+      "Page3_Continue_Button": true,
+      "Page1_Type": "native_200",
+      "Page1_Native": true,
+      "Page1_Native_Id": "",
+      "Page2_Type": "native_200",
+      "Page2_Native": true,
+      "Page2_Native_Id": "",
+      "Page3_Type": "native_200",
+      "Page3_Native": true,
+      "Page3_Native_Id": "",
+      "Fullscreen_Native": true,
+      "Fullscreen_Native_Id": "",
+      "Fullscreen_After_Page": 1,
+      "Fullscreen_UA_Check": false,
+      "Get_Started_Interstitial": true,
+      "Get_Started_Interstitial_Id": ""
+    },
+    "Home_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Call_End_Screen": {
+      "type": "native_300,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Settings_Screen": {
+      "type": "banner_adp,true,true,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "History_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Gst_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Emi_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Discount_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Unit_Converter_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Currency_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Bmi_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Age_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Percentage_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Tip_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Sip_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Interest_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Profit_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Fuel_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Marks_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    },
+    "Privacy_Policy_Screen": {
+      "type": "banner_adp,true,false,30",
+      "banner_id": "",
+      "native_id": ""
+    }
+  }
+}
