@@ -70,10 +70,13 @@ object AdsManager {
         }
     }
 
-    fun nativeAdLayout(type: String, fallback: String = "native_200"): Int = when (if (type in NATIVE_TYPES) type else fallback) {
+    @JvmOverloads
+    fun nativeAdLayout(type: String, fallback: String = "native_200", customLayoutRes: Int = 0): Int = when (if (type in NATIVE_TYPES) type else fallback) {
         "native_50" -> R.layout.ads_layout_native_50
         "native_100" -> R.layout.ads_layout_native_100
         "native_300" -> R.layout.ads_layout_native_300
+        "native_full" -> R.layout.ads_layout_native_full
+        "native_cust" -> customLayoutRes.takeIf { it != 0 } ?: AdsHost.customNativeLayoutRes.takeIf { it != 0 } ?: R.layout.ads_layout_native_200
         else -> R.layout.ads_layout_native_200
     }
 
@@ -85,14 +88,17 @@ object AdsManager {
         else -> "native_200"
     }
 
-    fun nativeShimmerLayout(type: String, fallback: String = "native_200"): Int = when (if (type in NATIVE_TYPES) type else fallback) {
+    @JvmOverloads
+    fun nativeShimmerLayout(type: String, fallback: String = "native_200", customShimmerRes: Int = 0): Int = when (if (type in NATIVE_TYPES) type else fallback) {
         "native_50" -> R.layout.ads_layout_shimmer_native_50
         "native_100" -> R.layout.ads_layout_shimmer_native_100
         "native_300" -> R.layout.ads_layout_shimmer_native_300
+        "native_full" -> R.layout.ads_layout_shimmer_native_full
+        "native_cust" -> customShimmerRes.takeIf { it != 0 } ?: AdsHost.customNativeShimmerLayoutRes.takeIf { it != 0 } ?: R.layout.ads_layout_shimmer_native_200
         else -> R.layout.ads_layout_shimmer_native_200
     }
 
-    private val NATIVE_TYPES = setOf("native_50", "native_100", "native_200", "native_300")
+    private val NATIVE_TYPES = setOf("native_50", "native_100", "native_200", "native_300", "native_full", "native_cust")
 
     val BANNER_TYPES = setOf("banner", "banner_100", "banner_250", "banner_adp", "banner_coll")
 
@@ -130,7 +136,8 @@ object AdsManager {
         frame.visibility = android.view.View.GONE
     }
 
-    fun loadNativeBottom(activity: Activity, frame: FrameLayout, config: AdUnitConfig, type: String = "native") {
+    @JvmOverloads
+    fun loadNativeBottom(activity: Activity, frame: FrameLayout, config: AdUnitConfig, type: String = "native", customLayoutRes: Int = 0) {
         if (!config.isEnable || AdsPolicy.isAdFree(activity) || !activity.isNetworkConnected()) return
         if (!AdGate.switchOn(AdFormat.NATIVE)) { hideNativeIfNotLoaded(frame); return }
         val policy = AdGate.policy()
@@ -143,16 +150,16 @@ object AdsManager {
                 steps = steps,
                 onAdMob = { onFail ->
                     if (config.id.isBlank()) onFail()
-                    else loadAdmobNativeBottom(activity, frame, config, type, onFallbackFailed = onFail)
+                    else loadAdmobNativeBottom(activity, frame, config, type, customLayoutRes = customLayoutRes, onFallbackFailed = onFail)
                 },
             ) { hideNativeIfNotLoaded(frame) }
             return
         }
-        loadAdmobNativeBottom(activity, frame, config, type)
+        loadAdmobNativeBottom(activity, frame, config, type, customLayoutRes = customLayoutRes)
     }
 
-    private fun loadAdmobNativeBottom(activity: Activity, frame: FrameLayout, config: AdUnitConfig, type: String, onFallbackFailed: (() -> Unit)? = null) {
-        val adRes = nativeAdLayout(type)
+    private fun loadAdmobNativeBottom(activity: Activity, frame: FrameLayout, config: AdUnitConfig, type: String, customLayoutRes: Int = 0, onFallbackFailed: (() -> Unit)? = null) {
+        val adRes = nativeAdLayout(type, customLayoutRes = customLayoutRes)
         val hasAd = hasLoadedNative(frame)
         val shimmer = ensureNativeShimmer(activity, frame, type)
         NativeAds.load(activity, config.id, adRes,

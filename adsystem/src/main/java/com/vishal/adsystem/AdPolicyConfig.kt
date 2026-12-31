@@ -135,7 +135,7 @@ data class AdPolicyConfig(
         "banner", "native_50", "banner_adp", "banner_coll" -> "60"
         "banner_100", "native_100" -> "100"
         "banner_250", "native_250" -> "250"
-        "native", "native_200" -> "200"
+        "native", "native_200", "native_cust" -> "200"
         "native_300" -> "300"
         "native_full" -> "full"
         else -> t

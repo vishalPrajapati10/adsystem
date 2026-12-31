@@ -28,7 +28,7 @@ object AdsPolicy {
 object AdsUi {
 
     private val BANNER_TYPES = setOf("banner", "banner_100", "banner_250", "banner_adp", "banner_coll")
-    private val NATIVE_TYPES = setOf("native", "native_50", "native_100", "native_200", "native_300")
+    private val NATIVE_TYPES = setOf("native", "native_50", "native_100", "native_200", "native_300", "native_cust")
 
     /**
      * Puts the bottom ad of the screen [screenKey] (its object in All_Screen of the ad config: "type" + "isEnable") under the whole

@@ -225,7 +225,7 @@ object QuizAds {
         "native_100" -> R.layout.ads_quiz_native_100
         "native_300" -> R.layout.ads_quiz_native_300
         "native_full" -> R.layout.ads_quiz_native_full
-        "native", "native_200" -> R.layout.ads_quiz_native_200
+        "native", "native_200", "native_cust" -> R.layout.ads_quiz_native_200
         else -> R.layout.ads_quiz_banner
     }
 
@@ -255,6 +255,20 @@ object QuizAds {
             val lp = container.layoutParams
             lp.height = heightPx
             container.layoutParams = lp
+            if (type.startsWith("native")) {
+                val bgHex = runCatching { AdRemoteConfig.getInstance().nativeAdBgColor }.getOrNull().orEmpty()
+                    .trim().removePrefix("#").takeIf { it.isNotEmpty() }
+                    ?.let { runCatching { Color.parseColor("#$it") }.getOrNull() }
+                if (bgHex != null && container.tag != "keepColor") {
+                    val bg = container.background?.mutate()
+                    if (bg is android.graphics.drawable.GradientDrawable) {
+                        bg.setColor(bgHex)
+                        container.background = bg
+                    } else {
+                        container.setBackgroundColor(bgHex)
+                    }
+                }
+            }
         }
         root.findViewById<TextView>(R.id.quiz_badge)?.let { badge ->
             val labelColor = runCatching { AdRemoteConfig.getInstance().nativeAdLabelColor }.getOrNull().orEmpty()

@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import androidx.annotation.LayoutRes
 
 /** Holds the Application and the visible Activity for the ads code. Set once in App.onCreate via [AdsInit.init]. */
 @SuppressLint("StaticFieldLeak")
@@ -24,6 +25,14 @@ object AdsHost {
 
     @Volatile
     var screenBannerKeys: Map<String, String> = emptyMap()
+
+    @LayoutRes
+    @Volatile
+    var customNativeLayoutRes: Int = 0
+
+    @LayoutRes
+    @Volatile
+    var customNativeShimmerLayoutRes: Int = 0
 
     private var current: java.lang.ref.WeakReference<Activity>? = null
 

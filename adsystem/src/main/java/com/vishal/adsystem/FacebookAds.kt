@@ -286,7 +286,8 @@ object FacebookAds {
             frame.setTag(R.id.ad_media, null)
             layout.setTag(R.id.fr_banner, "ad_loaded")
             frame.removeAllViews()
-            frame.addView(layout, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+            val height = if (type == "native_full") ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT
+            frame.addView(layout, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height))
             frame.visibility = View.VISIBLE
             AdsHost.tracker.onAdEvent("ad_displayed", "fb_native", placementId)
             onResult(true)
@@ -356,8 +357,13 @@ object FacebookAds {
         fun end(shown: Boolean) { if (!finished) { finished = true; onResult(shown) } }
         val timeout = Runnable { if (!displayed) end(false) }
         main.postDelayed(timeout, waitMs)
-        loadNative(activity, placementId, "native_full") { layout, _ ->
-            if (layout == null || finished || !alive(activity) || AdKit.fullScreenShowing) { main.removeCallbacks(timeout); end(false); return@loadNative }
+        loadNative(activity, placementId, "native_full") { layout, release ->
+            if (layout == null || finished || !alive(activity) || AdKit.fullScreenShowing) {
+                main.removeCallbacks(timeout)
+                release?.invoke()
+                end(false)
+                return@loadNative
+            }
             main.removeCallbacks(timeout)
             displayed = true
             val dialog = android.app.Dialog(activity, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
@@ -377,6 +383,7 @@ object FacebookAds {
                 stopObserver()
                 AdKit.fullScreenShowing = false
                 AdsHost.tracker.onAdEvent("ad_closed", "fb_native_full", placementId)
+                release?.invoke()
                 end(true)
             }
             stopObserver = destroyWith(activity) { if (dialog.isShowing) dialog.dismiss() else { AdKit.fullScreenShowing = false; end(true) } }

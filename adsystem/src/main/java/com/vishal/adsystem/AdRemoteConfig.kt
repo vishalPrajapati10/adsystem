@@ -10,6 +10,11 @@ data class AdRemoteConfig(
     val adsShow: Boolean = true,
     val nativeAdLabelColor: String = "",
     val nativeAdButtonColor: String = "",
+    val nativeAdButtonTextColor: String = "",
+    val nativeAdBgColor: String = "",
+    val nativeAdTitleColor: String = "",
+    val nativeAdBodyColor: String = "",
+    val nativeAdAdvertiserColor: String = "",
     val onboardingContinueButtons: List<Boolean> = listOf(true, true, true, true),
     val onboardingFullscreenAfterPage: Int = 3,
     val onboardingPages: Int = 4,
@@ -240,7 +245,13 @@ data class AdRemoteConfig(
             }
             return AdRemoteConfig(
                 map, root.optBoolean("ads_show", true),
-                root.optString("Native_Ad_Label_Color", ""), root.optString("Native_Ad_Button_Color", ""),
+                root.optString("Native_Ad_Label_Color", ""),
+                root.optString("Native_Ad_Button_Color", ""),
+                root.optString("Native_Ad_Button_Text_Color", ""),
+                root.optString("Native_Ad_Bg_Color", "").ifEmpty { root.optString("Native_Ad_Theme_Color", "") },
+                root.optString("Native_Ad_Title_Color", ""),
+                root.optString("Native_Ad_Body_Color", ""),
+                root.optString("Native_Ad_Advertiser_Color", ""),
                 screens?.optJSONObject("Onboarding_Screen").let { ob ->
                     val all = ob?.optBoolean("Continue_Button", true) ?: true
                     (1..4).map { n -> ob?.optBoolean("Page${n}_Continue_Button", all) ?: true }
